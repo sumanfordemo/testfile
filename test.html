@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LofiDoc Widget Test - City Health Clinic</title>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 20px;
+      line-height: 1.6;
+      color: #1e293b;
+      background: #f8fafc;
+    }
+
+    .hero {
+      background: white;
+      padding: 60px;
+      border-radius: 32px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.25rem;
+      color: #64748b;
+      margin-bottom: 30px;
+    }
+
+    .cta {
+      background: #6366f1;
+      color: white;
+      padding: 16px 32px;
+      border: none;
+      border-radius: 12px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .cta:hover {
+      background: #4f46e5;
+      transform: translateY(-2px);
+    }
+
+    .features {
+      display: grid;
+      grid-cols: 1;
+      md: grid-cols-2 gap: 20px;
+      text-align: left;
+      margin-top: 40px;
+    }
+
+    .feature {
+      background: #f1f5f9;
+      padding: 20px;
+      border-radius: 16px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hero">
+    <h1>City Health Clinic</h1>
+    <p>Modern healthcare for your family. Open 24/7 for consultations and diagnostic services.</p>
+    <button class="cta"
+      onclick="window.LofiDoc ? window.LofiDoc.open() : alert('Widget is still loading or server is not running at localhost:3000')">Book
+      an Appointment</button>
+
+    <div class="features">
+      <div class="feature">
+        <h3>Expert Doctors</h3>
+        <p>Our team includes Dr. Sharma (General) and Dr. Patel (Dermatologist).</p>
+      </div>
+      <div class="feature">
+        <h3>Modern Labs</h3>
+        <p>Fully automated pathology and imaging services.</p>
+      </div>
+    </div>
+  </div>
+
+  <div
+    style="text-align: center; margin-top: 40px; padding: 20px; background: #e2e8f0; border-radius: 16px; max-width: 600px; margin-left: auto; margin-right: auto;">
+    <h3 style="margin-top: 0;">🛠 Developer Note</h3>
+    <p id="widget-status" style="font-weight: bold; color: #ef4444;">Widget Status: 🔴 Not Loaded (Check if npm run dev
+      is running)</p>
+    <p style="font-size: 1rem; color: #475569;">Using Client ID: <code
+        style="background: white; padding: 2px 6px; border-radius: 4px;">cl_ppyisbkqggd8</code></p>
+    <code
+      style="background: #1e293b; color: #38bdf8; padding: 10px; border-radius: 8px; display: block; margin: 10px 0; text-align: left;">
+      cd frontend<br>
+      npm run dev
+    </code>
+    <p style="font-size: 0.9rem;">The button above will also trigger the chat once the widget loads.</p>
+  </div>
+
+  <script>
+    // Check if widget loaded
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const status = document.getElementById('widget-status');
+        if (window.LofiDoc) {
+          status.innerHTML = 'Widget Status: 🟢 Loaded Successfully';
+          status.style.color = '#22c55e';
+        }
+      }, 2000);
+    });
+  </script>
+
+  <!-- LofiDoc Widget Embed -->
+  <script src="http://localhost:3000/api/widget/bot.js" data-client-id="e68f6908-b494-4fcd-b162-0a4c451595ef"></script>
+</body>
+
+</html>
+
+
+<script src="https://lofidoc.vercel.app/api/widget/bot.js" data-client-id="cl_ppyisbkqggd8"></script>
+<button onclick="window.LofiDoc.openForDoctor('DOCTOR_ID', 'dr manish')">Book dr manish</button>
+
